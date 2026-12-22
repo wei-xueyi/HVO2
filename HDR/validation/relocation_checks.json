@@ -1,0 +1,69 @@
+{
+  "unchanged_moved_files_verified": 20,
+  "python_syntax": "PASS",
+  "entrypoint_checks": [
+    {
+      "cwd": "E:\\finate_response",
+      "notebook": "exposure_whole_process.ipynb",
+      "status": "PASS"
+    },
+    {
+      "cwd": "E:\\finate_response",
+      "notebook": "video_process.ipynb",
+      "status": "PASS"
+    },
+    {
+      "cwd": "E:\\finate_response\\HVO2",
+      "notebook": "exposure_whole_process.ipynb",
+      "status": "PASS"
+    },
+    {
+      "cwd": "E:\\finate_response\\HVO2",
+      "notebook": "video_process.ipynb",
+      "status": "PASS"
+    },
+    {
+      "cwd": "E:\\finate_response\\HVO2\\HDR",
+      "notebook": "exposure_whole_process.ipynb",
+      "status": "PASS"
+    },
+    {
+      "cwd": "E:\\finate_response\\HVO2\\HDR",
+      "notebook": "video_process.ipynb",
+      "status": "PASS"
+    }
+  ],
+  "external_notebook_checks": [
+    {
+      "notebook": "Intrinsic_NN_Compare.ipynb",
+      "status": "PASS",
+      "working_directories": 4
+    },
+    {
+      "notebook": "Spare_NN_OOD.ipynb",
+      "status": "PASS",
+      "working_directories": 4
+    },
+    {
+      "notebook": "ODD/Spare_NN_OOD.ipynb",
+      "status": "PASS",
+      "working_directories": 4
+    }
+  ],
+  "videos_decoded": 9,
+  "video_notebook": {
+    "status": "PASS",
+    "full_input_shape": [
+      43,
+      144,
+      180
+    ],
+    "sampled_current_shape": [
+      43,
+      3,
+      3
+    ],
+    "result_images": 5,
+    "result_dir": "E:\\finate_response\\HVO2\\HDR\\outputs\\12-22-15-59-shahar_side_notebook-start0"
+  }
+}

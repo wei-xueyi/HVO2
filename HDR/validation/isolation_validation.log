@@ -1,0 +1,95 @@
+
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.051s
+
+OK
+
+Running cell 2: hardware-global-config
+Running cell 4: external-input
+Running cell 6: shutter-plan
+Running cell 8: photodetector-array
+Running cell 10: hvo2-array
+Running cell 12: intrinsic-array
+Running cell 14: oscillation-detectors
+Running cell 16: pulse-accumulator
+Running cell 18: cmos-integration
+Running cell 20: pulse-mapping
+Running cell 22: cmos-mapping
+Running cell 23: 2a253ccc
+PASS: 17 inline images; verified output sizes and readout statistics.
+{
+  "result_dir": "E:\\finate_response\\.hdr-isolation-ldnzclce\\HDR\\outputs\\12-22-17-00-35-486290-HDR",
+  "pixels": 25920,
+  "phase_shape": [
+    144,
+    180,
+    5006
+  ],
+  "cmos_gain": 5e-12,
+  "hvo2_duration_ms": [
+    3.5100000000000002,
+    46.14
+  ],
+  "hvo2_frequency_hz": [
+    21226.701343736455,
+    21699.71671388102
+  ],
+  "intrinsic": {
+    "0.5": {
+      "duration_ms": 0.5000000000000002,
+      "pulses_min": 10.6,
+      "pulses_max": 10.8,
+      "saturated_pixels": 0,
+      "gray_levels": 3
+    },
+    "1.0": {
+      "duration_ms": 1.0000000000000004,
+      "pulses_min": 21.2,
+      "pulses_max": 21.7,
+      "saturated_pixels": 0,
+      "gray_levels": 6
+    },
+    "50.0": {
+      "duration_ms": 50.00000000000001,
+      "pulses_min": 1061.3,
+      "pulses_max": 1070.0,
+      "saturated_pixels": 17398,
+      "gray_levels": 88
+    }
+  },
+  "cmos": {
+    "0.5": {
+      "gray_levels": 1,
+      "charge_min": 10500.0,
+      "charge_max": 10500.0,
+      "saturated_pixels": 0
+    },
+    "1.0": {
+      "gray_levels": 1,
+      "charge_min": 10500.0,
+      "charge_max": 10500.0,
+      "saturated_pixels": 0
+    },
+    "50.0": {
+      "gray_levels": 147,
+      "charge_min": 10500.0,
+      "charge_max": 11651.57958673005,
+      "saturated_pixels": 0
+    }
+  },
+  "result_images": [
+    "HVO2-output\\100%-pulse_frequency.png",
+    "HVO2-output\\25%-pulse_frequency.png",
+    "HVO2-output\\50%-pulse_frequency.png",
+    "HVO2-output\\75%-pulse_frequency.png",
+    "HVO2-output\\hvo2-readout-frequency.png",
+    "intrinsic-VO2-output\\intrinsic_vo2_moderate_1ms.png",
+    "intrinsic-VO2-output\\intrinsic_vo2_overexposed_50ms.png",
+    "intrinsic-VO2-output\\intrinsic_vo2_underexposed_0.5ms.png",
+    "traditional-output\\traditional_exposure_moderate.png",
+    "traditional-output\\traditional_exposure_overexposed.png",
+    "traditional-output\\traditional_exposure_underexposed.png"
+  ]
+}
+

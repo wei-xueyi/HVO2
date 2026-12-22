@@ -1,0 +1,33 @@
+{
+  "moved_sha256_before_edits": {
+    "array_readout.py": "f9072b11bb5ceb36febb87a61eee2ba02248515684583f853474dae08345a7a8",
+    "exposure_mapping.py": "843f879e710df0fd7d70f8912209528858eb82c097a33292c3e29fa4207332b9",
+    "finite_oscillation_model.py": "1771608b300279ed31d96603b2cc72ac0ed9cd30f318ab5893200f4cda96d0b8",
+    "HDR_create.py": "8b07349a50373b3fb5a10c96cbe791f0948ffdd889f4fffc3da2ff2dc5a9acd4",
+    "intrinsic_vo2_model.py": "f3aabc8e407293180425113c851ca856c88f69951a258a8da297a1e31994ce41",
+    "notebook_viz.py": "3be0cca9b35722e5e6443270e943914a1b1f38e5d674eb2f7197dcd9a1265313",
+    "oscillation_detector.py": "39ebc680f29217982ea901f53a513e9a7e8cfc8cf5bfaa4c1f536d56b2f4c339",
+    "photodetector_model.py": "f93e15d2fb3140e7e0044ec1438586e10a5d10a65449aa32bb2476484c75e48a",
+    "readout_modules.py": "3d48398c4f95d3be06aea66d0d0d98e15f59e8298a8f04d89d7d6703341ec095",
+    "shutter.py": "813e201461400e6a278f845b207a2d11b0330c5dd83aee9c51a8dd56a1f8281c",
+    "test_hardware_pipeline.py": "5b6b713740b1eea3188e32108c4c73feb203d84c8bbfb5e676d6625f47e6a855",
+    "validate_exposure_notebook.py": "6cbc5a158d72b0d287828deb54247d150b2f2cae123440053e179af4b6ed55ed",
+    "exposure_whole_process.ipynb": "02f701dc0b745dadb3403a9b8daf93d4b47698d43f65d0e4aad3de3ae23b6aca",
+    "video_process.ipynb": "8723f6878cf7580dc0354f61d8a713b11beb9b3c6ae89593a2158d049ba2d205",
+    "README.md": "4fb62a732e9b512829353b91233b263b4c09d6255ec2e4534fadb3147040acbe",
+    "synthetic_hdr_preview_8bit.png": "b1f65d8a59b929f381a676e272afcdda2be882b4554a23e132d4dbb4bc0a2385",
+    "Weizmann_data/daria_side.avi": "febc543afad4f7d54987af88eb19b51fd58754d949331f8f2621a8ac87d9df40",
+    "Weizmann_data/denis_side.avi": "715204a845dce8afef8d7651e046fbea01c749b7a12f20d76f19e5428223cc99",
+    "Weizmann_data/eli_side.avi": "3870f363e551ae7abe6c82e0a49efc67d3df4828eb8dd57e20cb86fe8c3fabf0",
+    "Weizmann_data/ido_side.avi": "34dba8103e24e821b35b770172f7c6b5b57aa46bc2c40fdb716ab0648b8e0a38",
+    "Weizmann_data/ira_side.avi": "ba2c00911e86cb15cf922c9d7efdf7599b6135bdf78ce47c7df4b0f5dc758982",
+    "Weizmann_data/lena_side.avi": "7648b969ca0520a41b50df545076a96c2b05ab936a2e118a9f1ad388ee3d6f1f",
+    "Weizmann_data/lyova_side.avi": "7ca46baa20aa33eac85af8d15cd621f0d51269b3e17dd078c01528dd82222956",
+    "Weizmann_data/moshe_side.avi": "bf1c204ed446b841e36c6a4f8457a1003c88680e90f70eb8f1eb961b6eb41f92",
+    "Weizmann_data/shahar_side.avi": "32cee091622a346e3160399a515a54baf1b5f3d521ac133c8a8ccfa931a26b14"
+  },
+  "restored_from_git_HEAD": [
+    "phase_array.py",
+    "video_process.py"
+  ]
+}
