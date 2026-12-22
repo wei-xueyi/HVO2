@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "isolation": "Only HDR Python files, notebooks and Weizmann_data copied; no Sparse NN_backup or neural-network data in the isolated project.",
+  "python": "E:\\Anaconda\\envs\\gnn_vo2\\python.exe",
+  "hardware_tests": 16,
+  "hdr_pixels": 25920,
+  "phase_shape": [
+    144,
+    180,
+    5006
+  ],
+  "result_images": 11,
+  "inline_images": 17,
+  "source_notebook_sha256": "b89be5a1d0d4c9365fc2a26ba22aa845040cf82a099c461deabd7b8abb2e1053"
+}

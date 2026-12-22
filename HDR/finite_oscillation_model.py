@@ -5,7 +5,7 @@
 * ``theta``：快变量，表示振荡相位，用来生成周期性脉冲。
 * ``h``：慢变量，表示归一化的氢稳定导电状态强化程度。
 
-当输入电流不为零且 ``h < 1`` 时，器件保持振荡，同时 ``h`` 以
+当输入电流绝对值严格超过起振阈值且 ``h < 1`` 时，器件保持振荡，同时 ``h`` 以
 电流相关的速率增长。当 ``h`` 达到上限 1 后，振荡停止；只要输入
 仍然存在，``h`` 会被锁定在停振状态。输入撤去后，``h`` 线性恢复到
 零，因此完全饱和的器件会在 ``recovery_time_s`` 后完成恢复。
@@ -34,7 +34,7 @@ DURATION_CURVE_KNEE_CURRENT_MA = 6.099924
 
 
 class BelowThresholdCurrentWarning(RuntimeWarning):
-    """A nonzero input is below the current required to start oscillation."""
+    """A nonzero input is at or below the current required to start oscillation."""
 
 
 def fitted_oscillation_duration_ms(current_ma: float) -> float:
@@ -69,6 +69,7 @@ class ModelParameters:
     reference_strengthening_rate_per_s: float = 75.76
     strengthening_slope_per_s_per_ma: float = 256.63
     minimum_strengthening_rate_per_s: float = 9.52
+    # 起振必须严格超过此电流；等于阈值时归入静默。
     minimum_oscillation_current_ma: float = MIN_OSCILLATION_CURRENT_MA
     duration_curve_ms: DurationCurveFunction | None = fitted_oscillation_duration_ms
 
@@ -158,9 +159,9 @@ class FiniteOscillationNeuron:
         self.waveform = waveform or np.sin
 
     def frequency_hz(self, current_ma: float) -> float:
-        """Return fitted frequency in Hz; inputs below the firing threshold return zero."""
+        """Return frequency in Hz; firing requires a current strictly above threshold."""
         p = self.parameters
-        if abs(current_ma) < p.minimum_oscillation_current_ma:
+        if abs(current_ma) <= p.minimum_oscillation_current_ma:
             return 0.0
         value = p.reference_frequency_hz + p.frequency_slope_hz_per_ma * (
             abs(current_ma) - p.reference_current_ma
@@ -171,7 +172,7 @@ class FiniteOscillationNeuron:
         """计算慢变量 ``h`` 的电流相关强化速率。"""
         p = self.parameters
         current = abs(current_ma)
-        if current < p.minimum_oscillation_current_ma:
+        if current <= p.minimum_oscillation_current_ma:
             return 0.0
         if p.duration_curve_ms is not None:
             duration_ms = float(p.duration_curve_ms(current))
@@ -189,7 +190,7 @@ class FiniteOscillationNeuron:
         """解析计算 ``h`` 到达上限前的内禀振荡寿命。"""
 
         self._validate_h(initial_h)
-        if initial_h >= 1.0 or abs(current_ma) < self.parameters.minimum_oscillation_current_ma:
+        if initial_h >= 1.0 or abs(current_ma) <= self.parameters.minimum_oscillation_current_ma:
             return 0.0
         return (1.0 - initial_h) / self.strengthening_rate_per_s(current_ma)
 
@@ -245,11 +246,12 @@ class FiniteOscillationNeuron:
             raise ValueError("current(t) must return finite values")
         below_threshold = (
             (np.abs(current_ma) > 1.0e-15)
-            & (np.abs(current_ma) < self.parameters.minimum_oscillation_current_ma)
+            & (np.abs(current_ma) <= self.parameters.minimum_oscillation_current_ma)
         )
         if np.any(below_threshold):
             warnings.warn(
-                "Nonzero input below 4.55 mA detected; those samples do not oscillate.",
+                f"Nonzero input at or below {self.parameters.minimum_oscillation_current_ma:g} mA "
+                "detected; those samples do not oscillate.",
                 BelowThresholdCurrentWarning,
                 stacklevel=2,
             )
@@ -268,7 +270,7 @@ class FiniteOscillationNeuron:
         for index, t_s in enumerate(time_s):
             input_on = not np.isclose(current_ma[index], 0.0, atol=1.0e-15)
             above_oscillation_threshold = (
-                abs(current_ma[index]) >= self.parameters.minimum_oscillation_current_ma
+                abs(current_ma[index]) > self.parameters.minimum_oscillation_current_ma
             )
             oscillating[index] = (
                 input_on

@@ -1,7 +1,7 @@
 """Run the exposure notebook in a fresh HVO2 kernel, without rewriting its source.
 
 Run using a Python environment containing nbclient and nbformat, for example:
-    D:/Anaconda/python.exe validate_exposure_notebook.py
+    python validate_exposure_notebook.py
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import sys
 
 import nbformat
 from nbclient import NotebookClient
@@ -20,7 +21,7 @@ from jupyter_client.kernelspec import KernelSpecManager
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--kernel-python', default='D:/Anaconda/envs/HVO2/python.exe')
+    parser.add_argument('--kernel-python', default=sys.executable)
     args = parser.parse_args()
     project = Path(__file__).resolve().parent
     source = project / 'exposure_whole_process.ipynb'
